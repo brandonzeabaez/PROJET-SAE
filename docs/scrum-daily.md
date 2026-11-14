@@ -29,3 +29,11 @@ et il a effectué des requêtes à la base de données .
 - Aymen : Panel admin est fini , tout est testé et tout fonctionne , et il a été mis en review et debug d'un hébergement sur always data .
 
 - Milann : panel user réalisé , il manque le css  .
+
+### 04/11 (sprint 2)
+
+- Brandon :  changements sur la base e données , MCD et réalisation du script de la géneration de la base de données , et changement par rapport aux tokens .
+
+- Aymen :  changé le code de sorte à ce qu’il respecte la maquette figma .
+
+- Imen : suite de l'insertion des 23 départements. Elle a  écrit le script d'insertion avec le nom et le site de chaque département, mais il ne passait plus avec le nouveau MCD de Brandon, donc je l'ai adapté à la nouvelle structure de la table. Elle a  aussi commencé à regarder le lien de réinitialisation du mot de passe qui ne marchait pas.
