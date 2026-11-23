@@ -201,3 +201,12 @@ select:focus { outline: 2px solid var(--bleu); }
     .panel { flex-direction: column; }
     .panel-menu { width: 100%; }
 }
+.alerte-succes {
+    background: #e6f4ea;
+    color: #1e6b34;
+    border-left: 4px solid #2e8b57;
+    border-radius: 8px;
+    padding: .8rem 1rem;
+    margin: 0 0 1rem;
+    font-weight: bold;
+}

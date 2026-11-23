@@ -17,8 +17,20 @@
 
     <section class="panel-contenu">
         <h1>Mon Compte</h1>
-        <p>Bienvenue, votre département est <?= htmlspecialchars($infos['nom_departement']) ?>.</p>
+        <?php if ($message !== '') : ?>
+            <p role="status" class="alerte-succes"><?= htmlspecialchars($message) ?></p>
+        <?php endif; ?>
+        <p>Bienvenue, votre département est <?= htmlspecialchars($infos['nom_departement'], ) ?>.</p>
         <p>E-mail : <?= htmlspecialchars($infos['email_secretariat']) ?></p>
+        <form action="/secretariat" method="post">
+            <label for="ville">Site</label>
+            <select id="ville" name="ville">
+                <option value="Aix-en-Provence">Aix-en-Provence</option>
+                <option value="Marseille">Marseille</option>
+                <option value="Arles">Arles</option>
+            </select>
+            <button type="submit">Enregistrer les modifications</button>
+        </form>
     </section>
 
 

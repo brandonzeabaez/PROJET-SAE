@@ -12,9 +12,18 @@ class Secretariat extends Controller{
             $this->redirect('/connexion');
         }
     }
-    public function execute(): void {
+    public function execute(): void
+    {
         $model = new DepartementModel();
         $infos = $model->findById($_SESSION['departement_id']);
-        $this->render('Secretariat/compte', ['title' => 'Mon Compte', 'infos' => $infos]);
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $model = new DepartementModel();
+            $model -> updateVille($_SESSION['departement_id'], $_POST['ville']);
+            $_SESSION['message'] = 'Vos informations ont été mise à jour';
+            $this->redirect('/secretariat');
+        }
+        $message = $_SESSION['message'] ?? '';
+        unset($_SESSION['message']);
+        $this->render('Secretariat/compte', ['title' => 'Mon Compte', 'infos' => $infos, 'message' => $message]);
     }
 }
