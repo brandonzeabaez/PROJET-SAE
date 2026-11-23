@@ -146,6 +146,7 @@ final class Login extends Controller
             $_SESSION['departement_id'] = (int) $departement['id_departement'];
             $_SESSION['user_email'] = $departement['email_secretariat'];
             $_SESSION['role'] = 'departement';
+             $this->redirect('/secretariat');
         } else {
             // même message si email ou mdp faux : on ne dit pas qui est inscrit
             $_SESSION['error'] = 'Identifiants incorrects.';

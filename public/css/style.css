@@ -13,7 +13,6 @@ body{
     background: var(--beige);
     margin: 0 auto;
     padding: 1rem;
-    max-width: 1600px;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -172,3 +171,33 @@ select:focus { outline: 2px solid var(--bleu); }
     nav a { padding: .3rem .7rem; font-size: .85rem; }
 }
 
+.panel {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+.panel-menu, .panel-contenu {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+.panel-menu { width: 280px; flex-shrink: 0; }
+.panel-contenu { flex: 1; }
+
+.panel-menu nav ul { flex-direction: column; gap: .3rem; }
+.panel-menu nav a {
+    display: block;
+    color: var(--bleu);
+    border: none;
+    border-radius: 10px;
+    padding: .7rem 1rem;
+    font-weight: bold;
+}
+.panel-menu nav a:hover,
+.panel-menu nav a.actif { background: #e6f0fa; color: var(--bleu); }
+
+@media (max-width: 768px) {
+    .panel { flex-direction: column; }
+    .panel-menu { width: 100%; }
+}
