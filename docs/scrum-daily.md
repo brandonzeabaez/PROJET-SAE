@@ -37,3 +37,26 @@ et il a effectué des requêtes à la base de données .
 - Aymen :  changé le code de sorte à ce qu’il respecte la maquette figma .
 
 - Imen : suite de l'insertion des 23 départements. Elle a  écrit le script d'insertion avec le nom et le site de chaque département, mais il ne passait plus avec le nouveau MCD de Brandon, donc je l'ai adapté à la nouvelle structure de la table. Elle a  aussi commencé à regarder le lien de réinitialisation du mot de passe qui ne marchait pas.
+
+### 14/12 (sprint 3)
+
+Réunion avec l'encadrant de la SAE sur l'avancement du projet .
+
+- Aymen : feature sur le pannel admin , qu'on puisse ajouter désormais un nouvel admin .
+
+- Imen : Création du sprint 3 . 
+
+- Milann : Il finissait quelques implémentations dans la maquette figma . 
+
+- Brandon : Réalisation du diagramme de cas d'utilisation .
+
+### 16/12 (sprint 3)
+
+
+- Aymen : Travailler sur le rapport , essaie de régler un problème sur always data .
+
+- Imen : Organiser la structure du rapport et travailler sur e rapport .
+
+- Milann : Avancer sur les personnas dans le rapport et continue de travailler sur le panel utilisateur .  
+
+- Brandon : Finalisation du diagramme de cas d'utilisation , travail sur le rapport dans la partie de diagramme de cas d'utilisation et la partie MCD . 
