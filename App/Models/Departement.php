@@ -265,4 +265,11 @@ final class Departement extends Model
             $stmt->bindValue($param, $pattern, PDO::PARAM_STR);
         }
     }
+    public function updateVille(int $id, string $ville): void{
+        $sql = 'UPDATE Departement SET ville = :ville WHERE id_departement = :id';
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->bindValue('ville', $ville, PDO::PARAM_STR);
+        $stmt->bindValue('id',$id, PDO::PARAM_INT);
+        $stmt->execute();
+    }
 }
