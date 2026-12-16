@@ -1,0 +1,343 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Projet SAÉ:  Fichier source de App/Models/Departement.php</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Projet SAÉ
+   </div>
+   <div id="projectbrief">Documentation du projet</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('Models_2Departement_8php_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Departement.php</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="Models_2Departement_8php.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span>&lt;?php</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>declare(strict_types=1);</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="namespaceApp_1_1Models.html">   19</a></span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceApp_1_1Models.html">App\Models</a>;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>use <a class="code hl_class" href="classApp_1_1Core_1_1Model.html">App\Core\Model</a>;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>use PDO;</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span></div>
+<div class="foldopen" id="foldopen00031" data-start="{" data-end="};">
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="classApp_1_1Models_1_1Departement.html">   31</a></span><span class="keyword">final</span> <span class="keyword">class </span><a class="code hl_class" href="classApp_1_1Models_1_1Departement.html">Departement</a> <span class="keyword">extends</span> <a class="code hl_class" href="classApp_1_1Core_1_1Model.html">Model</a></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>{</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="classApp_1_1Models_1_1Departement.html#a55eb16704c5d5281a2603664b60a9d6c">   34</a></span>    <span class="keyword">public</span> <span class="keyword">const</span> <a class="code hl_variable" href="classApp_1_1Models_1_1Departement.html#a55eb16704c5d5281a2603664b60a9d6c">SETUP_LINK_HOURS</a> = 72;</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="classApp_1_1Models_1_1Departement.html#aaceb45163b6e52b1fb396ff9c520b803">   37</a></span>    <span class="keyword">private</span> <span class="keyword">const</span> <a class="code hl_variable" href="classApp_1_1Models_1_1Departement.html#aaceb45163b6e52b1fb396ff9c520b803">ADMIN_COLUMNS</a> = <span class="stringliteral">&#39;id_departement, email_secretariat, nom_departement, ville, actif, &#39;</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        . <span class="stringliteral">&#39;(mot_de_passe IS NOT NULL) AS configure, (setup_expire &lt; NOW()) AS lien_expire, date_creation&#39;</span>;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="classApp_1_1Models_1_1Departement.html#ad069712455346464bbb9823010fed98c">   41</a></span>    <span class="keyword">private</span> <span class="keyword">const</span> <a class="code hl_variable" href="classApp_1_1Models_1_1Departement.html#ad069712455346464bbb9823010fed98c">SEARCH_FILTER</a> = <span class="stringliteral">&#39;(nom_departement LIKE :q1 OR email_secretariat LIKE :q2 OR ville LIKE :q3)&#39;</span>;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span></div>
+<div class="foldopen" id="foldopen00050" data-start="{" data-end="}">
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="classApp_1_1Models_1_1Departement.html#a75e40d7b355e69040ee5eb6556b92fb5">   50</a></span>    <span class="keyword">public</span> <span class="keyword">function</span> <a class="code hl_function" href="classApp_1_1Models_1_1Departement.html#a75e40d7b355e69040ee5eb6556b92fb5">create</a>(<span class="keywordtype">string</span> $nom, <span class="keywordtype">string</span> $email, <span class="keywordtype">string</span> $token): void</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    {</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        $sql = <span class="stringliteral">&#39;INSERT INTO Departement(nom_departement, email_secretariat, setup_token, setup_expire) &#39;</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>            . <span class="stringliteral">&#39;VALUES (:nom, :email, :token, DATE_ADD(NOW(), INTERVAL &#39;</span> . self::SETUP_LINK_HOURS . <span class="stringliteral">&#39; HOUR))&#39;</span>;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        $stmt = $this-&gt;pdo-&gt;prepare($sql);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        $stmt-&gt;bindValue(<span class="stringliteral">&#39;nom&#39;</span>, $nom, PDO::PARAM_STR);</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        $stmt-&gt;bindValue(<span class="stringliteral">&#39;email&#39;</span>, $email, PDO::PARAM_STR);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        $stmt-&gt;bindValue(<span class="stringliteral">&#39;token&#39;</span>, hash(<span class="stringliteral">&#39;sha256&#39;</span>, $token), PDO::PARAM_STR);</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        $stmt-&gt;execute();</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    }</div>
+</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span></div>
+<div class="foldopen" id="foldopen00067" data-start="{" data-end="}">
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="classApp_1_1Models_1_1Departement.html#a669ef4569a0c36f96153c200647b99f4">   67</a></span>    <span class="keyword">public</span> <span class="keyword">function</span> <a class="code hl_function" href="classApp_1_1Models_1_1Departement.html#a669ef4569a0c36f96153c200647b99f4">count</a>(<span class="keywordtype">string</span> $search = <span class="stringliteral">&#39;&#39;</span>): int</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    {</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        $sql = <span class="stringliteral">&#39;SELECT COUNT(*) FROM Departement&#39;</span> . ($search !== <span class="stringliteral">&#39;&#39;</span> ? <span class="stringliteral">&#39; WHERE &#39;</span> . self::SEARCH_FILTER : <span class="stringliteral">&#39;&#39;</span>);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        $stmt = $this-&gt;pdo-&gt;prepare($sql);</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        $this-&gt;<a class="code hl_function" href="classApp_1_1Models_1_1Departement.html#a3c8506bd2f2c91bef73cf5b55badfa50">bindSearch</a>($stmt, $search);</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        $stmt-&gt;execute();</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        <span class="keywordflow">return</span> (<span class="keywordtype">int</span>) $stmt-&gt;fetchColumn();</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    }</div>
+</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span></div>
+<div class="foldopen" id="foldopen00085" data-start="{" data-end="}">
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="classApp_1_1Models_1_1Departement.html#ae2718bd278d3a24e1f5a04c15071ab5c">   85</a></span>    <span class="keyword">public</span> <span class="keyword">function</span> <a class="code hl_function" href="classApp_1_1Models_1_1Departement.html#ae2718bd278d3a24e1f5a04c15071ab5c">findPage</a>(<span class="keywordtype">string</span> $search, <span class="keywordtype">int</span> $limit, <span class="keywordtype">int</span> $offset): array</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    {</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        $sql = <span class="stringliteral">&#39;SELECT &#39;</span> . self::ADMIN_COLUMNS . <span class="stringliteral">&#39; FROM Departement&#39;</span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>            . ($search !== <span class="stringliteral">&#39;&#39;</span> ? <span class="stringliteral">&#39; WHERE &#39;</span> . self::SEARCH_FILTER : <span class="stringliteral">&#39;&#39;</span>)</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>            . <span class="stringliteral">&#39; ORDER BY nom_departement LIMIT :limit OFFSET :offset&#39;</span>;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        $stmt = $this-&gt;pdo-&gt;prepare($sql);</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        $this-&gt;<a class="code hl_function" href="classApp_1_1Models_1_1Departement.html#a3c8506bd2f2c91bef73cf5b55badfa50">bindSearch</a>($stmt, $search);</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        $stmt-&gt;bindValue(<span class="stringliteral">&#39;limit&#39;</span>, $limit, PDO::PARAM_INT);</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        $stmt-&gt;bindValue(<span class="stringliteral">&#39;offset&#39;</span>, $offset, PDO::PARAM_INT);</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        $stmt-&gt;execute();</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        <span class="keywordflow">return</span> $stmt-&gt;fetchAll(PDO::FETCH_ASSOC);</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    }</div>
+</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span></div>
+<div class="foldopen" id="foldopen00105" data-start="{" data-end="}">
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno"><a class="line" href="classApp_1_1Models_1_1Departement.html#a0c3e9c44343a324b8b0d055aa002de4e">  105</a></span>    <span class="keyword">public</span> <span class="keyword">function</span> <a class="code hl_function" href="classApp_1_1Models_1_1Departement.html#a0c3e9c44343a324b8b0d055aa002de4e">findById</a>(<span class="keywordtype">int</span> $id): ?array</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    {</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>        $stmt = $this-&gt;pdo-&gt;prepare(<span class="stringliteral">&#39;SELECT &#39;</span> . self::ADMIN_COLUMNS . <span class="stringliteral">&#39; FROM Departement WHERE id_departement = :id LIMIT 1&#39;</span>);</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        $stmt-&gt;bindValue(<span class="stringliteral">&#39;id&#39;</span>, $id, PDO::PARAM_INT);</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        $stmt-&gt;execute();</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        $departement = $stmt-&gt;fetch(PDO::FETCH_ASSOC);</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        <span class="keywordflow">return</span> $departement === <span class="keyword">false</span> ? null : $departement;</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    }</div>
+</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span></div>
+<div class="foldopen" id="foldopen00122" data-start="{" data-end="}">
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno"><a class="line" href="classApp_1_1Models_1_1Departement.html#afca42a07f58f166dd5e7e7c5ab3a1591">  122</a></span>    <span class="keyword">public</span> <span class="keyword">function</span> <a class="code hl_function" href="classApp_1_1Models_1_1Departement.html#afca42a07f58f166dd5e7e7c5ab3a1591">update</a>(<span class="keywordtype">int</span> $id, <span class="keywordtype">string</span> $nom, <span class="keywordtype">string</span> $email): void</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    {</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        $sql = <span class="stringliteral">&#39;UPDATE Departement SET nom_departement = :nom, email_secretariat = :email WHERE id_departement = :id&#39;</span>;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        $stmt = $this-&gt;pdo-&gt;prepare($sql);</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        $stmt-&gt;bindValue(<span class="stringliteral">&#39;nom&#39;</span>, $nom, PDO::PARAM_STR);</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        $stmt-&gt;bindValue(<span class="stringliteral">&#39;email&#39;</span>, $email, PDO::PARAM_STR);</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        $stmt-&gt;bindValue(<span class="stringliteral">&#39;id&#39;</span>, $id, PDO::PARAM_INT);</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>        $stmt-&gt;execute();</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    }</div>
+</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span></div>
+<div class="foldopen" id="foldopen00138" data-start="{" data-end="}">
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno"><a class="line" href="classApp_1_1Models_1_1Departement.html#ad46cf6dfe0bb21a81d9b4e073be98269">  138</a></span>    <span class="keyword">public</span> <span class="keyword">function</span> <a class="code hl_function" href="classApp_1_1Models_1_1Departement.html#ad46cf6dfe0bb21a81d9b4e073be98269">renewSetupToken</a>(<span class="keywordtype">int</span> $id, <span class="keywordtype">string</span> $token): void</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    {</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>        $sql = <span class="stringliteral">&#39;UPDATE Departement SET setup_token = :token, &#39;</span></div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>            . <span class="stringliteral">&#39;setup_expire = DATE_ADD(NOW(), INTERVAL &#39;</span> . self::SETUP_LINK_HOURS . <span class="stringliteral">&#39; HOUR) &#39;</span></div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>            . <span class="stringliteral">&#39;WHERE id_departement = :id AND mot_de_passe IS NULL&#39;</span>;</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>        $stmt = $this-&gt;pdo-&gt;prepare($sql);</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>        $stmt-&gt;bindValue(<span class="stringliteral">&#39;token&#39;</span>, hash(<span class="stringliteral">&#39;sha256&#39;</span>, $token), PDO::PARAM_STR);</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>        $stmt-&gt;bindValue(<span class="stringliteral">&#39;id&#39;</span>, $id, PDO::PARAM_INT);</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>        $stmt-&gt;execute();</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    }</div>
+</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span></div>
+<div class="foldopen" id="foldopen00155" data-start="{" data-end="}">
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno"><a class="line" href="classApp_1_1Models_1_1Departement.html#a3d85a0bc75eed1aed071c4ea19818bf4">  155</a></span>    <span class="keyword">public</span> <span class="keyword">function</span> <a class="code hl_function" href="classApp_1_1Models_1_1Departement.html#a3d85a0bc75eed1aed071c4ea19818bf4">findByEmail</a>(<span class="keywordtype">string</span> $email): ?array</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    {</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>        $sql = <span class="stringliteral">&#39;SELECT id_departement, email_secretariat, mot_de_passe, nom_departement, actif &#39;</span></div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>            . <span class="stringliteral">&#39;FROM Departement WHERE email_secretariat = :email LIMIT 1&#39;</span>;</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>        $stmt = $this-&gt;pdo-&gt;prepare($sql);</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>        $stmt-&gt;bindValue(<span class="stringliteral">&#39;email&#39;</span>, $email, PDO::PARAM_STR);</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        $stmt-&gt;execute();</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>        $departement = $stmt-&gt;fetch(PDO::FETCH_ASSOC);</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span> </div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>        <span class="keywordflow">return</span> $departement === <span class="keyword">false</span> ? null : $departement;</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    }</div>
+</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span></div>
+<div class="foldopen" id="foldopen00173" data-start="{" data-end="}">
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno"><a class="line" href="classApp_1_1Models_1_1Departement.html#ab5bb8ed4abb855ed7fa7dae6b35cd3cd">  173</a></span>    <span class="keyword">public</span> <span class="keyword">function</span> <a class="code hl_function" href="classApp_1_1Models_1_1Departement.html#ab5bb8ed4abb855ed7fa7dae6b35cd3cd">findBySetupToken</a>(<span class="keywordtype">string</span> $token): ?array</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    {</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>        $sql = <span class="stringliteral">&#39;SELECT id_departement, email_secretariat, nom_departement FROM Departement &#39;</span></div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>            . <span class="stringliteral">&#39;WHERE setup_token = :token AND setup_expire &gt; NOW() AND mot_de_passe IS NULL LIMIT 1&#39;</span>;</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>        $stmt = $this-&gt;pdo-&gt;prepare($sql);</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>        $stmt-&gt;bindValue(<span class="stringliteral">&#39;token&#39;</span>, hash(<span class="stringliteral">&#39;sha256&#39;</span>, $token), PDO::PARAM_STR);</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>        $stmt-&gt;execute();</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>        $departement = $stmt-&gt;fetch(PDO::FETCH_ASSOC);</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span> </div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>        <span class="keywordflow">return</span> $departement === <span class="keyword">false</span> ? null : $departement;</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    }</div>
+</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span></div>
+<div class="foldopen" id="foldopen00192" data-start="{" data-end="}">
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno"><a class="line" href="classApp_1_1Models_1_1Departement.html#a9c23f17bd0a88134134884a0a28794b9">  192</a></span>    <span class="keyword">public</span> <span class="keyword">function</span> <a class="code hl_function" href="classApp_1_1Models_1_1Departement.html#a9c23f17bd0a88134134884a0a28794b9">completeSetup</a>(<span class="keywordtype">int</span> $id, <span class="keywordtype">string</span> $ville, <span class="keywordtype">string</span> $hash): void</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    {</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>        $sql = <span class="stringliteral">&#39;UPDATE Departement SET ville = :ville, mot_de_passe = :hash, actif = 1, &#39;</span></div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>            . <span class="stringliteral">&#39;setup_token = NULL, setup_expire = NULL WHERE id_departement = :id&#39;</span>;</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>        $stmt = $this-&gt;pdo-&gt;prepare($sql);</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>        $stmt-&gt;bindValue(<span class="stringliteral">&#39;ville&#39;</span>, $ville, PDO::PARAM_STR);</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>        $stmt-&gt;bindValue(<span class="stringliteral">&#39;hash&#39;</span>, $hash, PDO::PARAM_STR);</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>        $stmt-&gt;bindValue(<span class="stringliteral">&#39;id&#39;</span>, $id, PDO::PARAM_INT);</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>        $stmt-&gt;execute();</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    }</div>
+</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span></div>
+<div class="foldopen" id="foldopen00212" data-start="{" data-end="}">
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno"><a class="line" href="classApp_1_1Models_1_1Departement.html#ae7c46249e9549efbecb7575f8cffb25e">  212</a></span>    <span class="keyword">public</span> <span class="keyword">function</span> <a class="code hl_function" href="classApp_1_1Models_1_1Departement.html#ae7c46249e9549efbecb7575f8cffb25e">setActive</a>(<span class="keywordtype">int</span> $id, <span class="keywordtype">bool</span> <a class="code hl_variable" href="panel_8php.html#aa01ab676017c71dd51c7c78a02e62429">$actif</a>): bool</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>    {</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>        $sql = <span class="stringliteral">&#39;UPDATE Departement SET actif = :actif WHERE id_departement = :id AND mot_de_passe IS NOT NULL&#39;</span>;</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>        $stmt = $this-&gt;pdo-&gt;prepare($sql);</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>        $stmt-&gt;bindValue(<span class="stringliteral">&#39;actif&#39;</span>, <a class="code hl_variable" href="panel_8php.html#aa01ab676017c71dd51c7c78a02e62429">$actif</a>, PDO::PARAM_BOOL);</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>        $stmt-&gt;bindValue(<span class="stringliteral">&#39;id&#39;</span>, $id, PDO::PARAM_INT);</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>        $stmt-&gt;execute();</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span> </div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>        <span class="keywordflow">return</span> $stmt-&gt;rowCount() &gt; 0;</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    }</div>
+</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span></div>
+<div class="foldopen" id="foldopen00229" data-start="{" data-end="}">
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno"><a class="line" href="classApp_1_1Models_1_1Departement.html#a6b7bb37f773fc486f7c852c87ac823aa">  229</a></span>    <span class="keyword">public</span> <span class="keyword">function</span> <a class="code hl_function" href="classApp_1_1Models_1_1Departement.html#a6b7bb37f773fc486f7c852c87ac823aa">isActive</a>(<span class="keywordtype">int</span> $id): bool</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>    {</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>        $stmt = $this-&gt;pdo-&gt;prepare(<span class="stringliteral">&#39;SELECT 1 FROM Departement WHERE id_departement = :id AND actif = 1 LIMIT 1&#39;</span>);</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>        $stmt-&gt;bindValue(<span class="stringliteral">&#39;id&#39;</span>, $id, PDO::PARAM_INT);</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>        $stmt-&gt;execute();</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span> </div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>        <span class="keywordflow">return</span> $stmt-&gt;fetchColumn() !== <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>    }</div>
+</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span></div>
+<div class="foldopen" id="foldopen00243" data-start="{" data-end="}">
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno"><a class="line" href="classApp_1_1Models_1_1Departement.html#a74e1c3b52c4031d782b1fe6e9771f176">  243</a></span>    <span class="keyword">public</span> <span class="keyword">function</span> <span class="keyword">delete</span>(<span class="keywordtype">int</span> $id): void</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>    {</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>        $stmt = $this-&gt;pdo-&gt;prepare(<span class="stringliteral">&#39;DELETE FROM Departement WHERE id_departement = :id&#39;</span>);</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>        $stmt-&gt;bindValue(<span class="stringliteral">&#39;id&#39;</span>, $id, PDO::PARAM_INT);</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>        $stmt-&gt;execute();</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    }</div>
+</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span></div>
+<div class="foldopen" id="foldopen00256" data-start="{" data-end="}">
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno"><a class="line" href="classApp_1_1Models_1_1Departement.html#a3c8506bd2f2c91bef73cf5b55badfa50">  256</a></span>    <span class="keyword">private</span> <span class="keyword">function</span> <a class="code hl_function" href="classApp_1_1Models_1_1Departement.html#a3c8506bd2f2c91bef73cf5b55badfa50">bindSearch</a>(\PDOStatement $stmt, <span class="keywordtype">string</span> $search): void</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>    {</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>        <span class="keywordflow">if</span> ($search === <span class="stringliteral">&#39;&#39;</span>) {</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>        }</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span> </div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>        <span class="comment">// % et _ sont échappés pour être cherchés tels quels</span></div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>        $pattern = <span class="charliteral">&#39;%&#39;</span> . addcslashes($search, <span class="stringliteral">&#39;%_\\&#39;</span>) . <span class="charliteral">&#39;%&#39;</span>;</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>        <span class="keywordflow">foreach</span> ([<span class="stringliteral">&#39;q1&#39;</span>, <span class="stringliteral">&#39;q2&#39;</span>, <span class="stringliteral">&#39;q3&#39;</span>] as $param) {</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>            $stmt-&gt;bindValue($param, $pattern, PDO::PARAM_STR);</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>        }</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>    }</div>
+</div>
+<div class="foldopen" id="foldopen00268" data-start="{" data-end="}">
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno"><a class="line" href="classApp_1_1Models_1_1Departement.html#a1284248cdc4288d1e146c325045fa313">  268</a></span>    <span class="keyword">public</span> <span class="keyword">function</span> <a class="code hl_function" href="classApp_1_1Models_1_1Departement.html#a1284248cdc4288d1e146c325045fa313">updateVille</a>(<span class="keywordtype">int</span> $id, <span class="keywordtype">string</span> $ville): void{</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>        $sql = <span class="stringliteral">&#39;UPDATE Departement SET ville = :ville WHERE id_departement = :id&#39;</span>;</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>        $stmt = $this-&gt;pdo-&gt;prepare($sql);</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>        $stmt-&gt;bindValue(<span class="stringliteral">&#39;ville&#39;</span>, $ville, PDO::PARAM_STR);</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>        $stmt-&gt;bindValue(<span class="stringliteral">&#39;id&#39;</span>,$id, PDO::PARAM_INT);</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>        $stmt-&gt;execute();</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>    }</div>
+</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>}</div>
+</div>
+<div class="ttc" id="aclassApp_1_1Core_1_1Model_html"><div class="ttname"><a href="classApp_1_1Core_1_1Model.html">App\Core\Model</a></div><div class="ttdoc">Classe de base pour les modèles de données.</div><div class="ttdef"><b>Définition</b> <a href="Model_8php_source.html#l00028">Model.php:29</a></div></div>
+<div class="ttc" id="aclassApp_1_1Models_1_1Departement_html"><div class="ttname"><a href="classApp_1_1Models_1_1Departement.html">App\Models\Departement</a></div><div class="ttdoc">Modèle représentant les comptes des départements de l&#39;IUT.</div><div class="ttdef"><b>Définition</b> <a href="#l00031">Departement.php:32</a></div></div>
+<div class="ttc" id="aclassApp_1_1Models_1_1Departement_html_a0c3e9c44343a324b8b0d055aa002de4e"><div class="ttname"><a href="classApp_1_1Models_1_1Departement.html#a0c3e9c44343a324b8b0d055aa002de4e">App\Models\Departement\findById</a></div><div class="ttdeci">findById(int $id)</div><div class="ttdoc">Recherche un compte par son identifiant (formulaire de modification).</div><div class="ttdef"><b>Définition</b> <a href="#l00105">Departement.php:105</a></div></div>
+<div class="ttc" id="aclassApp_1_1Models_1_1Departement_html_a1284248cdc4288d1e146c325045fa313"><div class="ttname"><a href="classApp_1_1Models_1_1Departement.html#a1284248cdc4288d1e146c325045fa313">App\Models\Departement\updateVille</a></div><div class="ttdeci">updateVille(int $id, string $ville)</div><div class="ttdef"><b>Définition</b> <a href="#l00268">Departement.php:268</a></div></div>
+<div class="ttc" id="aclassApp_1_1Models_1_1Departement_html_a3c8506bd2f2c91bef73cf5b55badfa50"><div class="ttname"><a href="classApp_1_1Models_1_1Departement.html#a3c8506bd2f2c91bef73cf5b55badfa50">App\Models\Departement\bindSearch</a></div><div class="ttdeci">bindSearch(\PDOStatement $stmt, string $search)</div><div class="ttdoc">Lie le texte recherché aux paramètres du filtre (recherche « contient »).</div><div class="ttdef"><b>Définition</b> <a href="#l00256">Departement.php:256</a></div></div>
+<div class="ttc" id="aclassApp_1_1Models_1_1Departement_html_a3d85a0bc75eed1aed071c4ea19818bf4"><div class="ttname"><a href="classApp_1_1Models_1_1Departement.html#a3d85a0bc75eed1aed071c4ea19818bf4">App\Models\Departement\findByEmail</a></div><div class="ttdeci">findByEmail(string $email)</div><div class="ttdoc">Recherche un département à partir de l&#39;e-mail du secrétariat (connexion).</div><div class="ttdef"><b>Définition</b> <a href="#l00155">Departement.php:155</a></div></div>
+<div class="ttc" id="aclassApp_1_1Models_1_1Departement_html_a55eb16704c5d5281a2603664b60a9d6c"><div class="ttname"><a href="classApp_1_1Models_1_1Departement.html#a55eb16704c5d5281a2603664b60a9d6c">App\Models\Departement\SETUP_LINK_HOURS</a></div><div class="ttdeci">const SETUP_LINK_HOURS</div><div class="ttdef"><b>Définition</b> <a href="#l00034">Departement.php:34</a></div></div>
+<div class="ttc" id="aclassApp_1_1Models_1_1Departement_html_a669ef4569a0c36f96153c200647b99f4"><div class="ttname"><a href="classApp_1_1Models_1_1Departement.html#a669ef4569a0c36f96153c200647b99f4">App\Models\Departement\count</a></div><div class="ttdeci">count(string $search=&#39;&#39;)</div><div class="ttdoc">Compte les comptes départements correspondant à une recherche.</div><div class="ttdef"><b>Définition</b> <a href="#l00067">Departement.php:67</a></div></div>
+<div class="ttc" id="aclassApp_1_1Models_1_1Departement_html_a6b7bb37f773fc486f7c852c87ac823aa"><div class="ttname"><a href="classApp_1_1Models_1_1Departement.html#a6b7bb37f773fc486f7c852c87ac823aa">App\Models\Departement\isActive</a></div><div class="ttdeci">isActive(int $id)</div><div class="ttdoc">Indique si un compte existe encore et est actif (vérifié à chaque page pour une session ouverte).</div><div class="ttdef"><b>Définition</b> <a href="#l00229">Departement.php:229</a></div></div>
+<div class="ttc" id="aclassApp_1_1Models_1_1Departement_html_a75e40d7b355e69040ee5eb6556b92fb5"><div class="ttname"><a href="classApp_1_1Models_1_1Departement.html#a75e40d7b355e69040ee5eb6556b92fb5">App\Models\Departement\create</a></div><div class="ttdeci">create(string $nom, string $email, string $token)</div><div class="ttdoc">Crée un compte département en attente de première connexion.</div><div class="ttdef"><b>Définition</b> <a href="#l00050">Departement.php:50</a></div></div>
+<div class="ttc" id="aclassApp_1_1Models_1_1Departement_html_a9c23f17bd0a88134134884a0a28794b9"><div class="ttname"><a href="classApp_1_1Models_1_1Departement.html#a9c23f17bd0a88134134884a0a28794b9">App\Models\Departement\completeSetup</a></div><div class="ttdeci">completeSetup(int $id, string $ville, string $hash)</div><div class="ttdoc">Enregistre les informations saisies à la première connexion, invalide le lien et active le compte.</div><div class="ttdef"><b>Définition</b> <a href="#l00192">Departement.php:192</a></div></div>
+<div class="ttc" id="aclassApp_1_1Models_1_1Departement_html_aaceb45163b6e52b1fb396ff9c520b803"><div class="ttname"><a href="classApp_1_1Models_1_1Departement.html#aaceb45163b6e52b1fb396ff9c520b803">App\Models\Departement\ADMIN_COLUMNS</a></div><div class="ttdeci">const ADMIN_COLUMNS</div><div class="ttdef"><b>Définition</b> <a href="#l00037">Departement.php:37</a></div></div>
+<div class="ttc" id="aclassApp_1_1Models_1_1Departement_html_ab5bb8ed4abb855ed7fa7dae6b35cd3cd"><div class="ttname"><a href="classApp_1_1Models_1_1Departement.html#ab5bb8ed4abb855ed7fa7dae6b35cd3cd">App\Models\Departement\findBySetupToken</a></div><div class="ttdeci">findBySetupToken(string $token)</div><div class="ttdoc">Vérifie qu&#39;un lien de première connexion existe et n&#39;est pas expiré.</div><div class="ttdef"><b>Définition</b> <a href="#l00173">Departement.php:173</a></div></div>
+<div class="ttc" id="aclassApp_1_1Models_1_1Departement_html_ad069712455346464bbb9823010fed98c"><div class="ttname"><a href="classApp_1_1Models_1_1Departement.html#ad069712455346464bbb9823010fed98c">App\Models\Departement\SEARCH_FILTER</a></div><div class="ttdeci">const SEARCH_FILTER</div><div class="ttdef"><b>Définition</b> <a href="#l00041">Departement.php:41</a></div></div>
+<div class="ttc" id="aclassApp_1_1Models_1_1Departement_html_ad46cf6dfe0bb21a81d9b4e073be98269"><div class="ttname"><a href="classApp_1_1Models_1_1Departement.html#ad46cf6dfe0bb21a81d9b4e073be98269">App\Models\Departement\renewSetupToken</a></div><div class="ttdeci">renewSetupToken(int $id, string $token)</div><div class="ttdoc">Remplace le lien de première connexion (l&#39;ancien lien ne fonctionne plus).</div><div class="ttdef"><b>Définition</b> <a href="#l00138">Departement.php:138</a></div></div>
+<div class="ttc" id="aclassApp_1_1Models_1_1Departement_html_ae2718bd278d3a24e1f5a04c15071ab5c"><div class="ttname"><a href="classApp_1_1Models_1_1Departement.html#ae2718bd278d3a24e1f5a04c15071ab5c">App\Models\Departement\findPage</a></div><div class="ttdeci">findPage(string $search, int $limit, int $offset)</div><div class="ttdoc">Liste une page de comptes départements pour le panel administrateur.</div><div class="ttdef"><b>Définition</b> <a href="#l00085">Departement.php:85</a></div></div>
+<div class="ttc" id="aclassApp_1_1Models_1_1Departement_html_ae7c46249e9549efbecb7575f8cffb25e"><div class="ttname"><a href="classApp_1_1Models_1_1Departement.html#ae7c46249e9549efbecb7575f8cffb25e">App\Models\Departement\setActive</a></div><div class="ttdeci">setActive(int $id, bool $actif)</div><div class="ttdoc">Active ou désactive un compte département.</div><div class="ttdef"><b>Définition</b> <a href="#l00212">Departement.php:212</a></div></div>
+<div class="ttc" id="aclassApp_1_1Models_1_1Departement_html_afca42a07f58f166dd5e7e7c5ab3a1591"><div class="ttname"><a href="classApp_1_1Models_1_1Departement.html#afca42a07f58f166dd5e7e7c5ab3a1591">App\Models\Departement\update</a></div><div class="ttdeci">update(int $id, string $nom, string $email)</div><div class="ttdoc">Met à jour le nom et l&#39;e-mail partagé d&#39;un compte.</div><div class="ttdef"><b>Définition</b> <a href="#l00122">Departement.php:122</a></div></div>
+<div class="ttc" id="anamespaceApp_1_1Models_html"><div class="ttname"><a href="namespaceApp_1_1Models.html">App\Models</a></div><div class="ttdef"><b>Définition</b> <a href="#l00019">Departement.php:19</a></div></div>
+<div class="ttc" id="apanel_8php_html_aa01ab676017c71dd51c7c78a02e62429"><div class="ttname"><a href="panel_8php.html#aa01ab676017c71dd51c7c78a02e62429">$actif</a></div><div class="ttdeci">$actif</div><div class="ttdef"><b>Définition</b> <a href="panel_8php_source.html#l00078">panel.php:78</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_b1617d756d2224e91d37255e84e89ba2.html">App</a></li><li class="navelem"><a href="dir_bfb280d7f294dbb71002d6a1d1d9eed4.html">Models</a></li><li class="navelem"><a href="Models_2Departement_8php.html">Departement.php</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Projet SAÉ:  Fichier source de App/Views/Admin/informations.php</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Projet SAÉ
+   </div>
+   <div id="projectbrief">Documentation du projet</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('informations_8php_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">informations.php</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="informations_8php.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span>&lt;?php</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>?&gt;</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>&lt;section <span class="keyword">class</span>=<span class="stringliteral">&quot;admin-page&quot;</span>&gt;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    &lt;div <span class="keyword">class</span>=<span class="stringliteral">&quot;admin-header&quot;</span>&gt;</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>        &lt;p <span class="keyword">class</span>=<span class="stringliteral">&quot;admin-badge&quot;</span>&gt;Accès administrateur uniquement&lt;/p&gt;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>        &lt;h1&gt;Administration — Mes informations&lt;/h1&gt;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>        &lt;p <span class="keyword">class</span>=<span class="stringliteral">&quot;admin-subtitle&quot;</span>&gt;Modifiez les informations de votre <a class="code hl_variable" href="Admin_2compte_8php.html#a493e195a593a61517bf5be01814b944a">compte</a> administrateur.&lt;/p&gt;</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    &lt;/div&gt;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    &lt;div <span class="keyword">class</span>=<span class="stringliteral">&quot;admin-tabs&quot;</span> role=<span class="stringliteral">&quot;navigation&quot;</span> aria-<a class="code hl_enumvalue" href="namespaceApp_1_1Content_1_1Enums.html#a1f4c3b42cbee5f618a9892f0bba33a53a34c4552a92ca38d999cc25f7f42e9f5e">label</a>=<span class="stringliteral">&quot;Navigation administration&quot;</span>&gt;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>        &lt;a <span class="keyword">class</span>=<span class="stringliteral">&quot;admin-tab&quot;</span> href=<span class="stringliteral">&quot;/admin&quot;</span>&gt;Comptes secrétariats&lt;/a&gt;</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>        &lt;a <span class="keyword">class</span>=<span class="stringliteral">&quot;admin-tab is-active&quot;</span> href=<span class="stringliteral">&quot;/admin/informations&quot;</span> aria-current=<span class="stringliteral">&quot;page&quot;</span>&gt;Mes informations&lt;/a&gt;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    &lt;/div&gt;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    &lt;div <span class="keyword">class</span>=<span class="stringliteral">&quot;card admin-form-card&quot;</span>&gt;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        &lt;h2&gt;Mon <a class="code hl_variable" href="Admin_2compte_8php.html#a493e195a593a61517bf5be01814b944a">compte</a>&lt;/h2&gt;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>        &lt;p <span class="keyword">class</span>=<span class="stringliteral">&quot;admin-form-hint&quot;</span>&gt;Les champs marqués d<span class="stringliteral">&#39;un * sont obligatoires.&lt;/p&gt;</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="stringliteral"></span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="stringliteral">        &lt;?php if ($error !== &#39;</span><span class="stringliteral">&#39;) : ?&gt;</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="stringliteral">            &lt;p class=&quot;admin-alert admin-alert--error&quot; role=&quot;alert&quot;&gt;&lt;?= htmlspecialchars($error) ?&gt;&lt;/p&gt;</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="informations_8php.html#a570619bb112661cb5a1e45d160d93e91">   34</a></span><span class="stringliteral">        &lt;?php endif; ?&gt;</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="stringliteral">        &lt;?php if ($message !== &#39;</span><span class="stringliteral">&#39;) : ?&gt;</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="stringliteral">            &lt;p class=&quot;admin-alert admin-alert--success&quot; role=&quot;status&quot;&gt;&lt;?= htmlspecialchars($message) ?&gt;&lt;/p&gt;</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="stringliteral">        &lt;?php endif; ?&gt;</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="stringliteral"></span> </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="stringliteral">        &lt;form action=&quot;/admin/informations&quot; method=&quot;post&quot;&gt;</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="stringliteral">            &lt;input type=&quot;hidden&quot; name=&quot;csrf_token&quot; value=&quot;&lt;?= htmlspecialchars($csrfToken) ?&gt;&quot;&gt;</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="stringliteral"></span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="stringliteral">            &lt;div class=&quot;admin-form-row&quot;&gt;</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="stringliteral">                &lt;div class=&quot;field&quot;&gt;</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="stringliteral">                    &lt;label for=&quot;nom&quot;&gt;Nom *&lt;/label&gt;</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="stringliteral">                    &lt;input type=&quot;text&quot; id=&quot;nom&quot; name=&quot;nom&quot; maxlength=&quot;50&quot;</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="stringliteral">                           value=&quot;&lt;?= htmlspecialchars($nom) ?&gt;&quot; autocomplete=&quot;family-name&quot; required&gt;</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="stringliteral">                &lt;/div&gt;</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="stringliteral"></span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="stringliteral">                &lt;div class=&quot;field&quot;&gt;</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="stringliteral">                    &lt;label for=&quot;prenom&quot;&gt;Prénom *&lt;/label&gt;</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="stringliteral">                    &lt;input type=&quot;text&quot; id=&quot;prenom&quot; name=&quot;prenom&quot; maxlength=&quot;50&quot;</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="stringliteral">                           value=&quot;&lt;?= htmlspecialchars($prenom) ?&gt;&quot; autocomplete=&quot;given-name&quot; required&gt;</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="stringliteral">                &lt;/div&gt;</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="stringliteral">            &lt;/div&gt;</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="stringliteral"></span> </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="stringliteral">            &lt;div class=&quot;field&quot;&gt;</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="stringliteral">                &lt;label for=&quot;email&quot;&gt;E-mail *&lt;/label&gt;</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="stringliteral">                &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; maxlength=&quot;50&quot;</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="stringliteral">                       value=&quot;&lt;?= htmlspecialchars($email) ?&gt;&quot; autocomplete=&quot;email&quot;</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="stringliteral">                       aria-describedby=&quot;email-aide&quot; required&gt;</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="stringliteral">                &lt;p class=&quot;field-hint&quot; id=&quot;email-aide&quot;&gt;Cette adresse sert à vous connecter : utilisez la nouvelle adresse à votre prochaine connexion.&lt;/p&gt;</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="stringliteral">            &lt;/div&gt;</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="stringliteral"></span> </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="stringliteral">            &lt;div class=&quot;admin-form-actions&quot;&gt;</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="stringliteral">                &lt;button class=&quot;button button--primary&quot; type=&quot;submit&quot;&gt;Enregistrer&lt;/button&gt;</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="stringliteral">                &lt;a class=&quot;button button--secondary&quot; href=&quot;/admin&quot;&gt;Annuler&lt;/a&gt;</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="stringliteral">            &lt;/div&gt;</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="stringliteral">        &lt;/form&gt;</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span><span class="stringliteral">    &lt;/div&gt;</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="stringliteral">&lt;/section&gt;</span></div>
+<div class="ttc" id="aAdmin_2compte_8php_html_a493e195a593a61517bf5be01814b944a"><div class="ttname"><a href="Admin_2compte_8php.html#a493e195a593a61517bf5be01814b944a">compte</a></div><div class="ttdeci">&lt; label for=&quot;role&quot;&gt; Rôle *&lt;/label &gt;&lt; select id=&quot;role&quot; name=&quot;role&quot; disabled aria-describedby=&quot;role-aide&quot;&gt;&lt; option selected &gt; Secrétariat&lt;/option &gt;&lt;/select &gt;&lt; p class=&quot;field-hint&quot; id=&quot;role-aide&quot;&gt; Rôle une invitation est envoyée à l accès initial Aucun mot de passe n a pas encore fait sa première connexion Si vous changez l ancien lien est annulé et une nouvelle invitation est envoyée à la nouvelle adresse&lt;/p &gt; il devra utiliser la nouvelle adresse pour se connecter Aucun mot de passe n enregistrement met à jour ce même compte</div><div class="ttdef"><b>Définition</b> <a href="Admin_2compte_8php_source.html#l00079">compte.php:79</a></div></div>
+<div class="ttc" id="anamespaceApp_1_1Content_1_1Enums_html_a1f4c3b42cbee5f618a9892f0bba33a53a34c4552a92ca38d999cc25f7f42e9f5e"><div class="ttname"><a href="namespaceApp_1_1Content_1_1Enums.html#a1f4c3b42cbee5f618a9892f0bba33a53a34c4552a92ca38d999cc25f7f42e9f5e">App\Content\Enums\label</a></div><div class="ttdeci">@ label</div><div class="ttdoc">Retourne le libellé lisible associé au pays.</div><div class="ttdef"><b>Définition</b> <a href="CountriesEnum_8php_source.html#l00393">CountriesEnum.php:393</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_b1617d756d2224e91d37255e84e89ba2.html">App</a></li><li class="navelem"><a href="dir_ad8da2c224e1684e0e78a81a98c36b6c.html">Views</a></li><li class="navelem"><a href="dir_586282a6ed06a7e175f613015277c0d5.html">Admin</a></li><li class="navelem"><a href="informations_8php.html">informations.php</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

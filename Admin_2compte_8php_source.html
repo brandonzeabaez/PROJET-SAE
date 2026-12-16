@@ -1,0 +1,204 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Projet SAÉ:  Fichier source de App/Views/Admin/compte.php</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Projet SAÉ
+   </div>
+   <div id="projectbrief">Documentation du projet</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('Admin_2compte_8php_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">compte.php</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="Admin_2compte_8php.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span>&lt;?php</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>?&gt;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>&lt;section <span class="keyword">class</span>=<span class="stringliteral">&quot;admin-page&quot;</span>&gt;</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    &lt;div <span class="keyword">class</span>=<span class="stringliteral">&quot;admin-header&quot;</span>&gt;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>        &lt;p <span class="keyword">class</span>=<span class="stringliteral">&quot;admin-badge&quot;</span>&gt;Accès administrateur uniquement&lt;/p&gt;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>        &lt;h1&gt;&lt;?= $isEdit ? <span class="stringliteral">&#39;Modifier un compte secrétariat&#39;</span> : <span class="stringliteral">&#39;Créer un compte secrétariat&#39;</span> ?&gt;&lt;/h1&gt;</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>        &lt;p <span class="keyword">class</span>=<span class="stringliteral">&quot;admin-subtitle&quot;</span>&gt;Un accès partagé pour l<span class="stringliteral">&#39;ensemble de l&#39;</span>équipe du département.&lt;/p&gt;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>        &lt;p&gt;&lt;a <span class="keyword">class</span>=<span class="stringliteral">&quot;admin-back&quot;</span> href=<span class="stringliteral">&quot;/admin&quot;</span>&gt;← Retour aux comptes&lt;/a&gt;&lt;/p&gt;</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    &lt;/div&gt;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    &lt;div <span class="keyword">class</span>=<span class="stringliteral">&quot;card admin-form-card&quot;</span>&gt;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        &lt;div <span class="keyword">class</span>=<span class="stringliteral">&quot;admin-form-header&quot;</span>&gt;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>            &lt;div&gt;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>                &lt;h2&gt;&lt;?= $isEdit ? <span class="stringliteral">&#39;Compte existant&#39;</span> : <span class="stringliteral">&#39;Nouveau compte&#39;</span> ?&gt;&lt;/h2&gt;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>                &lt;p <span class="keyword">class</span>=<span class="stringliteral">&quot;admin-form-hint&quot;</span>&gt;Les champs marqués d<span class="stringliteral">&#39;un * sont obligatoires.&lt;/p&gt;</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="stringliteral">            &lt;/div&gt;</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="stringliteral">        &lt;/div&gt;</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="stringliteral"></span> </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="stringliteral">        &lt;?php if ($error !== &#39;</span><span class="stringliteral">&#39;) : ?&gt;</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="stringliteral">            &lt;p class=&quot;admin-alert admin-alert--error&quot; role=&quot;alert&quot;&gt;&lt;?= htmlspecialchars($error) ?&gt;&lt;/p&gt;</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="Admin_2compte_8php.html#a7947a2c64309386c3a327b68e00c9234">   35</a></span><span class="stringliteral">        &lt;?php endif; ?&gt;</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="stringliteral"></span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="stringliteral">        &lt;aside class=&quot;admin-info&quot;&gt;</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="stringliteral">            &lt;p class=&quot;admin-info-title&quot;&gt;Un seul compte par département&lt;/p&gt;</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="stringliteral">            &lt;p&gt;Avant de créer un accès, vérifiez que le département n&#39;</span>a pas déjà de <a class="code hl_variable" href="Admin_2compte_8php.html#a493e195a593a61517bf5be01814b944a">compte</a>. Utilisez une adresse de service partagée, pas une adresse personnelle.&lt;/p&gt;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        &lt;/aside&gt;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        &lt;form action=<span class="stringliteral">&quot;&lt;?= htmlspecialchars($formAction) ?&gt;&quot;</span> method=<span class="stringliteral">&quot;post&quot;</span>&gt;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>            &lt;input type=<span class="stringliteral">&quot;hidden&quot;</span> name=<span class="stringliteral">&quot;csrf_token&quot;</span> value=<span class="stringliteral">&quot;&lt;?= htmlspecialchars($csrfToken) ?&gt;&quot;</span>&gt;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>            &lt;div <span class="keyword">class</span>=<span class="stringliteral">&quot;admin-form-row&quot;</span>&gt;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>                &lt;div <span class="keyword">class</span>=<span class="stringliteral">&quot;field&quot;</span>&gt;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>                    &lt;label <span class="keywordflow">for</span>=<span class="stringliteral">&quot;nom_departement&quot;</span>&gt;Nom du département *&lt;/label&gt;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>                    &lt;input type=<span class="stringliteral">&quot;text&quot;</span> <span class="keywordtype">id</span>=<span class="stringliteral">&quot;nom_departement&quot;</span> name=<span class="stringliteral">&quot;nom_departement&quot;</span> maxlength=<span class="stringliteral">&quot;100&quot;</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>                           value=<span class="stringliteral">&quot;&lt;?= htmlspecialchars($nom) ?&gt;&quot;</span> aria-describedby=<span class="stringliteral">&quot;nom-aide&quot;</span> required&gt;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>                    &lt;p <span class="keyword">class</span>=<span class="stringliteral">&quot;field-hint&quot;</span> <span class="keywordtype">id</span>=<span class="stringliteral">&quot;nom-aide&quot;</span>&gt;Doit être unique.&lt;/p&gt;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>                &lt;/div&gt;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>                &lt;div <span class="keyword">class</span>=<span class="stringliteral">&quot;field&quot;</span>&gt;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>                    &lt;label <span class="keywordflow">for</span>=<span class="stringliteral">&quot;email&quot;</span>&gt;E-mail partagé *&lt;/label&gt;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>                    &lt;input type=<span class="stringliteral">&quot;email&quot;</span> <span class="keywordtype">id</span>=<span class="stringliteral">&quot;email&quot;</span> name=<span class="stringliteral">&quot;email&quot;</span> maxlength=<span class="stringliteral">&quot;100&quot;</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>                           value=<span class="stringliteral">&quot;&lt;?= htmlspecialchars($email) ?&gt;&quot;</span> aria-describedby=<span class="stringliteral">&quot;email-aide&quot;</span> required&gt;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>                    &lt;p <span class="keyword">class</span>=<span class="stringliteral">&quot;field-hint&quot;</span> <span class="keywordtype">id</span>=<span class="stringliteral">&quot;email-aide&quot;</span>&gt;Adresse de service : l<span class="stringliteral">&#39;invitation y sera envoyée.&lt;/p&gt;</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="stringliteral">                &lt;/div&gt;</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="stringliteral">            &lt;/div&gt;</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="stringliteral"></span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="stringliteral">            &lt;div class=&quot;field&quot;&gt;</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="stringliteral">                &lt;?php // rôle fixe : seuls des comptes secrétariat sont créés ici ?&gt;</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="stringliteral">                &lt;label for=&quot;role&quot;&gt;Rôle *&lt;/label&gt;</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="stringliteral">                &lt;select id=&quot;role&quot; name=&quot;role&quot; disabled aria-describedby=&quot;role-aide&quot;&gt;</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="stringliteral">                    &lt;option selected&gt;Secrétariat&lt;/option&gt;</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="stringliteral">                &lt;/select&gt;</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="Admin_2compte_8php.html#a0e83c52372c3898f1a76018b76c7c174">   67</a></span><span class="stringliteral">                &lt;p class=&quot;field-hint&quot; id=&quot;role-aide&quot;&gt;Rôle fixe : un seul compte administrateur existe.&lt;/p&gt;</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="stringliteral">            &lt;/div&gt;</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span><span class="stringliteral"></span> </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="stringliteral">            &lt;section class=&quot;admin-invitation&quot;&gt;</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="stringliteral">                &lt;h2&gt;Accès initial par invitation&lt;/h2&gt;</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="stringliteral">                &lt;?php if (!$isEdit) : ?&gt;</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span><span class="stringliteral">                    &lt;p&gt;À l&#39;</span>enregistrement, une invitation est envoyée à l<span class="stringliteral">&#39;e-mail partagé pour définir l&#39;</span>accès initial. Aucun mot de passe n<span class="stringliteral">&#39;est affiché ou transmis dans ce formulaire.&lt;/p&gt;</span></div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span><span class="stringliteral">                &lt;?php elseif (!$configure) : ?&gt;</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span><span class="stringliteral">                    &lt;p&gt;Le secrétariat n&#39;</span>a pas encore fait sa première connexion. Si vous changez l<span class="stringliteral">&#39;e-mail partagé, l&#39;</span>ancien lien est annulé et une nouvelle invitation est envoyée à la nouvelle adresse.&lt;/p&gt;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="Admin_2compte_8php.html#ae74918040a615e45566274dfcab4cca7">   76</a></span>                &lt;?php <a class="code hl_variable" href="Admin_2compte_8php.html#ae74918040a615e45566274dfcab4cca7">else</a> : ?&gt;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>                    &lt;p&gt;Le secrétariat a déjà défini son accès. Si vous changez l<span class="stringliteral">&#39;e-mail partagé, il devra utiliser la nouvelle adresse pour se connecter. Aucun mot de passe n&#39;</span>est affiché ou transmis dans ce formulaire.&lt;/p&gt;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>                &lt;?php <a class="code hl_variable" href="Admin_2compte_8php.html#a7947a2c64309386c3a327b68e00c9234">endif</a>; ?&gt;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="Admin_2compte_8php.html#a493e195a593a61517bf5be01814b944a">   79</a></span>                &lt;p <span class="keyword">class</span>=<span class="stringliteral">&quot;field-hint&quot;</span>&gt;En mode modification, les informations du <a class="code hl_variable" href="Admin_2compte_8php.html#a493e195a593a61517bf5be01814b944a">compte</a> sélectionné sont préremplies ; l<span class="stringliteral">&#39;enregistrement met à jour ce même compte, sans créer de doublon.&lt;/p&gt;</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="stringliteral">            &lt;/section&gt;</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span><span class="stringliteral"></span> </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span><span class="stringliteral">            &lt;div class=&quot;admin-form-actions&quot;&gt;</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><span class="stringliteral">                &lt;button class=&quot;button button--primary&quot; type=&quot;submit&quot;&gt;Enregistrer&lt;/button&gt;</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span><span class="stringliteral">                &lt;a class=&quot;button button--secondary&quot; href=&quot;/admin&quot;&gt;Annuler&lt;/a&gt;</span></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span><span class="stringliteral">            &lt;/div&gt;</span></div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span><span class="stringliteral">        &lt;/form&gt;</span></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span><span class="stringliteral">    &lt;/div&gt;</span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span><span class="stringliteral">&lt;/section&gt;</span></div>
+<div class="ttc" id="aAdmin_2compte_8php_html_a493e195a593a61517bf5be01814b944a"><div class="ttname"><a href="Admin_2compte_8php.html#a493e195a593a61517bf5be01814b944a">compte</a></div><div class="ttdeci">&lt; label for=&quot;role&quot;&gt; Rôle *&lt;/label &gt;&lt; select id=&quot;role&quot; name=&quot;role&quot; disabled aria-describedby=&quot;role-aide&quot;&gt;&lt; option selected &gt; Secrétariat&lt;/option &gt;&lt;/select &gt;&lt; p class=&quot;field-hint&quot; id=&quot;role-aide&quot;&gt; Rôle une invitation est envoyée à l accès initial Aucun mot de passe n a pas encore fait sa première connexion Si vous changez l ancien lien est annulé et une nouvelle invitation est envoyée à la nouvelle adresse&lt;/p &gt; il devra utiliser la nouvelle adresse pour se connecter Aucun mot de passe n enregistrement met à jour ce même compte</div><div class="ttdef"><b>Définition</b> <a href="#l00079">compte.php:79</a></div></div>
+<div class="ttc" id="aAdmin_2compte_8php_html_a7947a2c64309386c3a327b68e00c9234"><div class="ttname"><a href="Admin_2compte_8php.html#a7947a2c64309386c3a327b68e00c9234">endif</a></div><div class="ttdeci">if($error !==&#39;&#39;) role endif</div><div class="ttdef"><b>Définition</b> <a href="#l00035">compte.php:34</a></div></div>
+<div class="ttc" id="aAdmin_2compte_8php_html_ae74918040a615e45566274dfcab4cca7"><div class="ttname"><a href="Admin_2compte_8php.html#ae74918040a615e45566274dfcab4cca7">else</a></div><div class="ttdeci">&lt; label for=&quot;role&quot;&gt; Rôle *&lt;/label &gt;&lt; select id=&quot;role&quot; name=&quot;role&quot; disabled aria-describedby=&quot;role-aide&quot;&gt;&lt; option selected &gt; Secrétariat&lt;/option &gt;&lt;/select &gt;&lt; p class=&quot;field-hint&quot; id=&quot;role-aide&quot;&gt; Rôle une invitation est envoyée à l accès initial Aucun mot de passe n a pas encore fait sa première connexion Si vous changez l ancien lien est annulé et une nouvelle invitation est envoyée à la nouvelle adresse&lt;/p &gt; else</div><div class="ttdef"><b>Définition</b> <a href="#l00076">compte.php:77</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_b1617d756d2224e91d37255e84e89ba2.html">App</a></li><li class="navelem"><a href="dir_ad8da2c224e1684e0e78a81a98c36b6c.html">Views</a></li><li class="navelem"><a href="dir_586282a6ed06a7e175f613015277c0d5.html">Admin</a></li><li class="navelem"><a href="Admin_2compte_8php.html">compte.php</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
