@@ -110,6 +110,11 @@ final class Login extends Controller
             $_SESSION['user_email'] = $user['email'];
             // id_hierarchie 2 = administrateur (accès au panel /admin)
             $_SESSION['role'] = (int) $user['id_hierarchie'] === 2 ? 'admin' : 'utilisateur';
+
+            // un administrateur arrive directement sur son espace
+            if ($_SESSION['role'] === 'admin') {
+                $this->redirect('/admin');
+            }
         } else {
             // même message si email ou mdp faux ,ne dit pas qui est inscrit
             $_SESSION['error'] = 'Identifiants incorrects.';

@@ -46,6 +46,36 @@ final class User extends Model
         return $user === false ? null : $user;
     }
 
+    /** @var int Durée de validité du lien d'invitation d'un nouvel administrateur, en heures. */
+    public const ADMIN_INVITATION_HOURS = 72;
+
+    /**
+     * @brief Crée un compte administrateur invité, sans mot de passe utilisable.
+     *
+     * Le mot de passe est un hash aléatoire que personne ne connaît : le nouvel
+     * administrateur choisit le sien via le lien d'invitation, qui réutilise le
+     * jeton de réinitialisation (reset_token). L'e-mail est considéré comme vérifié
+     * puisque le compte est créé par un administrateur.
+     *
+     * @param string $nom Nom du nouvel administrateur.
+     * @param string $prenom Prénom du nouvel administrateur.
+     * @param string $email Adresse e-mail (unique : une PDOException est levée si elle est déjà prise).
+     * @param string $token Jeton envoyé dans le lien d'invitation.
+     */
+    public function createInvitedAdmin(string $nom, string $prenom, string $email, string $token): void
+    {
+        $sql = 'INSERT INTO User(email, mot_de_passe, nom, prenom, id_hierarchie, email_verifie, reset_token, reset_expire) '
+            . 'VALUES (:email, :hash, :nom, :prenom, 2, 1, :token, DATE_ADD(NOW(), INTERVAL ' . self::ADMIN_INVITATION_HOURS . ' HOUR))';
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->bindValue('email', $email, PDO::PARAM_STR);
+        // mot de passe aléatoire jamais communiqué : le compte reste inutilisable sans l'invitation
+        $stmt->bindValue('hash', password_hash(bin2hex(random_bytes(32)), PASSWORD_DEFAULT), PDO::PARAM_STR);
+        $stmt->bindValue('nom', $nom, PDO::PARAM_STR);
+        $stmt->bindValue('prenom', $prenom, PDO::PARAM_STR);
+        $stmt->bindValue('token', $token, PDO::PARAM_STR);
+        $stmt->execute();
+    }
+
     /**
      * @brief Enregistre un jeton de réinitialisation associé à un compte.
      *
