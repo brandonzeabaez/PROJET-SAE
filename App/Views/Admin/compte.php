@@ -26,6 +26,11 @@
         <p><a class="admin-back" href="/admin">← Retour aux comptes</a></p>
     </div>
 
+    <?php // erreur du dernier envoi, en haut de la page et en gras pour ne pas passer inaperçue ?>
+    <?php if ($error !== '') : ?>
+        <p class="admin-alert admin-alert--error" role="alert"><strong><?= htmlspecialchars($error) ?></strong></p>
+    <?php endif; ?>
+
     <div class="card admin-form-card">
         <div class="admin-form-header">
             <div>
@@ -33,10 +38,6 @@
                 <p class="admin-form-hint">Les champs marqués d'un * sont obligatoires.</p>
             </div>
         </div>
-
-        <?php if ($error !== '') : ?>
-            <p class="admin-alert admin-alert--error" role="alert"><?= htmlspecialchars($error) ?></p>
-        <?php endif; ?>
 
         <aside class="admin-info">
             <p class="admin-info-title">Un seul compte par département</p>
