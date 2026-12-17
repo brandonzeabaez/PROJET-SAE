@@ -81,12 +81,18 @@ final class Admin extends Controller
     }
 
     /**
-     * @brief Affiche et traite le formulaire de création d'un compte secrétariat.
+     * @brief Affiche et traite le formulaire de création d'un compte (secrétariat ou administrateur).
      */
     public function nouveau(): void
     {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $this->checkCsrf('/admin/nouveau');
+
+            // rôle choisi dans le formulaire : sans nom de département pour un administrateur
+            if (filter_input(INPUT_POST, 'role') === 'admin') {
+                $this->createAdmin();
+            }
+
             [$nom, $email] = $this->validatedAccountFields('/admin/nouveau');
 
             // jeton secret envoyé dans le lien, seul son hash est stocké en base
@@ -110,6 +116,50 @@ final class Admin extends Controller
         }
 
         $this->renderAccountForm(null);
+    }
+
+    /**
+     * @brief Crée un compte administrateur et envoie l'invitation pour choisir son mot de passe.
+     *
+     * L'administrateur qui crée le compte ne voit ni ne choisit jamais le mot de passe.
+     */
+    private function createAdmin(): never
+    {
+        $nom = trim((string) filter_input(INPUT_POST, 'admin_nom'));
+        $prenom = trim((string) filter_input(INPUT_POST, 'admin_prenom'));
+        $email = trim((string) filter_input(INPUT_POST, 'email'));
+        $old = ['role' => 'admin', 'admin_nom' => $nom, 'admin_prenom' => $prenom];
+
+        // mêmes limites que les colonnes de la table User (50 caractères)
+        if ($nom === '' || mb_strlen($nom) > 50 || $prenom === '' || mb_strlen($prenom) > 50) {
+            $this->backToForm('/admin/nouveau', 'Le nom et le prénom sont obligatoires (50 caractères maximum).', '', $email, $old);
+        }
+        if (filter_var($email, FILTER_VALIDATE_EMAIL) === false || strlen($email) > 50) {
+            $this->backToForm('/admin/nouveau', 'Adresse e-mail invalide (50 caractères maximum).', '', $email, $old);
+        }
+        // la connexion cherche d'abord dans User : un e-mail de secrétariat serait masqué
+        if ((new DepartementModel())->findByEmail($email) !== null) {
+            $this->backToForm('/admin/nouveau', 'Cette adresse e-mail est déjà utilisée par un compte secrétariat.', '', $email, $old);
+        }
+
+        // jeton secret du lien d'invitation (même mécanisme que « mot de passe oublié »)
+        $token = bin2hex(random_bytes(32));
+
+        try {
+            (new User())->createInvitedAdmin($nom, $prenom, $email, $token);
+        } catch (\PDOException $e) {
+            error_log($e->getMessage());
+            $this->backToForm('/admin/nouveau', 'Cette adresse e-mail est déjà utilisée par un autre compte.', '', $email, $old);
+        }
+
+        if ($this->sendAdminInvitationMail($email, $prenom, $token)) {
+            $_SESSION['message'] = "Compte administrateur créé : une invitation a été envoyée à {$email}.";
+        } else {
+            $_SESSION['error'] = "Compte administrateur créé, mais l'invitation n'a pas pu être envoyée à {$email}.";
+        }
+
+        // Post-Redirect-Get : F5 ne recrée pas le compte
+        $this->redirect('/admin');
     }
 
     /**
@@ -281,12 +331,16 @@ final class Admin extends Controller
         $isEdit = $departement !== null;
 
         $this->render('Admin/compte', [
-            'title'       => $isEdit ? 'Modifier un compte secrétariat' : 'Créer un compte secrétariat',
-            'description' => 'Un accès partagé pour l\'ensemble de l\'équipe du département.',
+            'title'       => $isEdit ? 'Modifier un compte secrétariat' : 'Créer un compte',
+            'description' => 'Un accès partagé pour l\'ensemble de l\'équipe du département, ou un compte administrateur.',
             'isEdit'      => $isEdit,
             'formAction'  => $isEdit ? '/admin/modifier?id=' . (int) $departement['id_departement'] : '/admin/nouveau',
             'nom'         => $old['nom'] ?? ($departement['nom_departement'] ?? ''),
             'email'       => $old['email'] ?? ($departement['email_secretariat'] ?? ''),
+            // rôle choisi à la création (département par défaut), et identité d'un nouvel admin
+            'role'        => $old['role'] ?? 'departement',
+            'adminNom'    => $old['admin_nom'] ?? '',
+            'adminPrenom' => $old['admin_prenom'] ?? '',
             'configure'   => $isEdit && (bool) $departement['configure'],
             'csrfToken'   => $_SESSION['csrf_token'],
         ] + $this->flashMessages());
@@ -320,11 +374,12 @@ final class Admin extends Controller
      * @param string $error Message d'erreur à afficher.
      * @param string $nom Nom saisi.
      * @param string $email E-mail saisi.
+     * @param array<string, string> $extra Autres valeurs saisies à garder (rôle, nom et prénom d'un admin).
      */
-    private function backToForm(string $formUrl, string $error, string $nom, string $email): never
+    private function backToForm(string $formUrl, string $error, string $nom, string $email, array $extra = []): never
     {
         $_SESSION['error'] = $error;
-        $_SESSION['old'] = ['nom' => $nom, 'email' => $email];
+        $_SESSION['old'] = ['nom' => $nom, 'email' => $email] + $extra;
         $this->redirect($formUrl);
     }
 
@@ -428,6 +483,59 @@ final class Admin extends Controller
             return true;
         } catch (PHPMailerException $e) {
             error_log('Invitation du compte département non envoyée : ' . $mail->ErrorInfo);
+            return false;
+        }
+    }
+
+    /**
+     * @brief Envoie à un nouvel administrateur le lien pour choisir son mot de passe.
+     *
+     * Le lien utilise la page « nouveau mot de passe » du mot de passe oublié.
+     *
+     * @param string $email Adresse e-mail du nouvel administrateur.
+     * @param string $prenom Prénom du nouvel administrateur.
+     * @param string $token Jeton à placer dans le lien.
+     * @return bool true si le mail a été envoyé.
+     */
+    private function sendAdminInvitationMail(string $email, string $prenom, string $token): bool
+    {
+        $appUrl = rtrim($_ENV['APP_URL'] ?? 'https://masae2026.alwaysdata.net/', '/');
+        $link = $appUrl . '/mot-de-passe-oublie?token=' . $token;
+        $hours = User::ADMIN_INVITATION_HOURS;
+        $prenomHtml = htmlspecialchars($prenom);
+
+        $mail = new PHPMailer(true);
+        try {
+            $mail->isSMTP();
+            $mail->Host       = 'smtp.gmail.com';
+            $mail->SMTPAuth   = true;
+            $mail->Username   = $_ENV['MAIL_USERNAME'];
+            $mail->Password   = $_ENV['MAIL_PASSWORD'];
+            $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+            $mail->Port       = 465;
+            $mail->CharSet    = PHPMailer::CHARSET_UTF8;
+
+            $mail->setFrom($_ENV['MAIL_USERNAME'], 'Bourse échange');
+            $mail->addAddress($email, $prenom);
+
+            $mail->isHTML(true);
+            $mail->Subject = "Invitation : compte administrateur - Bourse d'échange";
+            $mail->Body    = "<p>Bonjour {$prenomHtml},</p>
+                <p>Un compte <strong>administrateur</strong> a été créé pour vous sur la Bourse d'échange de l'IUT.</p>
+                <p>Pour l'activer, choisissez votre mot de passe en cliquant sur le lien ci-dessous :</p>
+                <p><a href='{$link}'>{$link}</a></p>
+                <p>Ce lien est personnel et valable {$hours} heures. Vous pourrez ensuite vous connecter avec cette adresse e-mail : vous arriverez directement sur l'espace administrateur.</p>
+                <p>Si vous n'êtes pas concerné par ce message, ignorez simplement cet e-mail.</p>
+                <p>L'équipe SAE</p>";
+            $mail->AltBody = "Bonjour {$prenom},\n\nUn compte administrateur a été créé pour vous sur la Bourse d'échange de l'IUT.\n\n"
+                . "Pour l'activer, choisissez votre mot de passe en ouvrant le lien ci-dessous :\n{$link}\n\n"
+                . "Ce lien est personnel et valable {$hours} heures. Vous pourrez ensuite vous connecter avec cette adresse e-mail : vous arriverez directement sur l'espace administrateur.\n\n"
+                . "Si vous n'êtes pas concerné par ce message, ignorez simplement cet e-mail.\n\nL'équipe SAE";
+
+            $mail->send();
+            return true;
+        } catch (PHPMailerException $e) {
+            error_log('Invitation du compte administrateur non envoyée : ' . $mail->ErrorInfo);
             return false;
         }
     }
